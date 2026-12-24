@@ -1,0 +1,173 @@
+
+<html>
+<head>
+<title>Soporte Tecnico Probol</title>
+
+<style>
+body {
+background: #e8f0f5;
+font-family: Arial;
+text-align: center;
+color: #222;
+}
+
+.contenedor {
+background: white;
+width: 80%;
+margin: 30px auto;
+padding: 20px;
+border-radius: 10px;
+}
+
+img {
+width: 250px;
+height: 160px;
+object-fit: cover;
+}
+
+button {
+background: #236b91;
+color: white;
+padding: 10px;
+margin: 5px;
+border: none;
+cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>SOPORTE TECNICO PROBOL</h1>
+<h3>Juego de preguntas</h3>
+
+<h3 id="numero"></h3>
+
+<img id="foto" src="https://placehold.co/500x300?text=Soporte+Tecnico">
+
+<h2 id="pregunta"></h2>
+
+<div id="opciones"></div>
+
+<h3 id="mensaje"></h3>
+<h3 id="puntos">Puntos: 0</h3>
+
+<button onclick="siguiente()">Siguiente</button>
+
+</div>
+
+<script>
+
+let preguntas = [
+
+["¿Qué es el procesador?",["El cerebro de la PC","Una pantalla","Un cable"],0],
+["¿Para qué sirve la memoria RAM?",["Imprimir","Guardar datos temporalmente","Escuchar música"],1],
+["¿Qué almacena archivos?",["Mouse","Teclado","Disco duro"],2],
+["¿Qué conecta los componentes?",["Placa madre","Monitor","Parlantes"],0],
+["¿Qué sirve para escribir?",["Monitor","Teclado","Mouse"],1],
+["¿Qué entrega energía a la PC?",["RAM","Procesador","Fuente de poder"],2],
+["¿Qué muestra imágenes?",["Monitor","Mouse","USB"],0],
+["¿Para qué sirve el ventilador?",["Guardar datos","Enfriar la PC","Imprimir"],1],
+["¿Qué es un SSD?",["Un cable","Un programa","Almacenamiento"],2],
+["¿Qué herramienta ajusta tornillos?",["Destornillador","Brocha","Regla"],0],
+["¿Para qué sirve el antivirus?",["Jugar","Proteger la computadora","Dibujar"],1],
+["¿Qué ayuda a limpiar el polvo?",["Agua","Aceite","Aire comprimido"],2],
+["¿Qué es Windows?",["Sistema operativo","Teclado","Monitor"],0],
+["¿Para qué sirve una copia de seguridad?",["Borrar todo","Guardar una copia de archivos","Apagar la PC"],1],
+["¿Qué permite conectarse a Internet?",["Impresora","Teclado","Router"],2]
+
+];
+
+let fotos = [
+"https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500",
+"https://images.unsplash.com/photo-1562976540-1502c2145186?w=500",
+"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500",
+"https://images.unsplash.com/photo-1518770660439-4636190af475?w=500",
+"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",
+"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500",
+"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500",
+"https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=500",
+"https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500",
+"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500",
+"https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500",
+"https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500",
+"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500",
+"https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=500",
+"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500"
+];
+
+let actual = 0;
+let puntos = 0;
+let respondida = false;
+
+function mostrar() {
+
+respondida = false;
+
+document.getElementById("numero").innerHTML =
+"Pregunta " + (actual + 1) + " de 15";
+
+document.getElementById("pregunta").innerHTML =
+preguntas[actual][0];
+
+document.getElementById("foto").src = fotos[actual];
+
+document.getElementById("mensaje").innerHTML = "";
+
+let texto = "";
+
+for(let i=0; i<3; i++) {
+texto += "<button onclick='responder("+i+")'>" +
+preguntas[actual][1][i] + "</button><br>";
+}
+
+document.getElementById("opciones").innerHTML = texto;
+document.getElementById("puntos").innerHTML = "Puntos: " + puntos;
+
+}
+
+function responder(opcion) {
+
+if(respondida) return;
+
+respondida = true;
+
+if(opcion == preguntas[actual][2]) {
+puntos++;
+document.getElementById("mensaje").innerHTML = "Respuesta correcta";
+} else {
+document.getElementById("mensaje").innerHTML = "Respuesta incorrecta";
+}
+
+document.getElementById("puntos").innerHTML = "Puntos: " + puntos;
+
+}
+
+function siguiente() {
+
+if(!respondida) {
+alert("Primero responde la pregunta");
+return;
+}
+
+actual++;
+
+if(actual < 15) {
+mostrar();
+} else {
+document.querySelector(".contenedor").innerHTML =
+"<h1>Juego terminado</h1>" +
+"<h2>Tu nota: " + puntos + " / 15</h2>" +
+"<button onclick='location.reload()'>Volver a jugar</button>";
+}
+
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
